@@ -1,0 +1,13 @@
+{
+  "name": "bai03-bt04",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Kết nối MongoDB, thêm và hiển thị sinh viên",
+  "main": "bai04.js",
+  "scripts": {
+    "start": "node bai04.js"
+  },
+  "dependencies": {
+    "mongodb": "^8.0.0"
+  }
+}
