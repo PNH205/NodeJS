@@ -4,7 +4,7 @@
 - **Mã sinh viên:** CDCNTT18B12
 - **Lớp:** CDCNTT18B
 - **Liên kết GitHub:** <https://github.com/PNH205/NodeJS/tree/main/Bai04/Bt01>
-- **Ứng dụng đã triển khai:** _chưa triển khai, sẽ cập nhật đường link tại đây_
+- **Ứng dụng đã triển khai:** <https://phamngochieu-bai04.onrender.com>
 
 ## Yêu cầu
 
@@ -156,4 +156,27 @@ Thông tin lấy từ tài liệu chính thức của từng dịch vụ, tháng
 
 ## Kết quả triển khai
 
-_Chưa triển khai. Đường link và ảnh chụp sẽ được cập nhật tại đây._
+Ứng dụng đã triển khai thành công tại: **<https://phamngochieu-bai04.onrender.com>**
+
+> Với gói miễn phí, nếu ứng dụng đang tạm dừng thì lần truy cập đầu tiên cần chờ khoảng 1 phút.
+
+| Đường dẫn | Mã trạng thái |
+| --- | --- |
+| [/](https://phamngochieu-bai04.onrender.com/) | 200 |
+| [/about](https://phamngochieu-bai04.onrender.com/about) | 200 |
+| [/skills](https://phamngochieu-bai04.onrender.com/skills) | 200 |
+| [/hobbies](https://phamngochieu-bai04.onrender.com/hobbies) | 200 |
+| [/contact](https://phamngochieu-bai04.onrender.com/contact) | 200 |
+| [/abc](https://phamngochieu-bai04.onrender.com/abc) (không tồn tại) | 404 |
+
+**Trang chủ trên Render**
+
+![Trang chủ trên Render](images/render-trang-chu.png)
+
+**Trang giới thiệu trên Render**
+
+![Trang giới thiệu trên Render](images/render-about.png)
+
+**Đường dẫn không tồn tại trên Render**
+
+![Trang lỗi 404 trên Render](images/render-404.png)
