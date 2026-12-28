@@ -207,6 +207,10 @@ Hai ảnh trên chụp tại thời điểm cập nhật. Sau đó giao diện �
 
 Các trường hợp kiểm tra trên Render cho mã trạng thái giống trên localhost: biểu mẫu 200, dữ liệu hợp lệ 200, dữ liệu sai 400, đường dẫn không tồn tại 404, dữ liệu quá lớn 413.
 
+**Trang kết quả với giao diện hiện tại: 200**
+
+![Giao diện hiện tại trên Render](images/render-giao-dien-moi.png)
+
 **Nhập dữ liệu sai trên Render: 400**
 
 ![Thông báo lỗi nhập liệu trên Render](images/render-loi.png)
