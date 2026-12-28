@@ -1,0 +1,13 @@
+{
+  "name": "bai03-bt05",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lọc, sắp xếp và cập nhật sinh viên trong MongoDB",
+  "main": "bai05.js",
+  "scripts": {
+    "start": "node bai05.js"
+  },
+  "dependencies": {
+    "mongodb": "^8.0.0"
+  }
+}
