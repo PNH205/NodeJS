@@ -318,6 +318,14 @@ Ngoài cách dùng giao diện web, có thể dùng [Atlas CLI](https://www.mong
 
 > Với gói miễn phí, nếu ứng dụng đang tạm dừng thì lần truy cập đầu tiên cần chờ khoảng 1 phút. Dữ liệu nằm trên MongoDB Atlas nên không bị mất khi server khởi động lại.
 
+**Giao diện bảng công việc**
+
+![Giao diện trên Render](images/render-giao-dien.png)
+
+**Giao diện ở kích thước màn hình điện thoại**
+
+<img src="images/render-dien-thoai.png" alt="Giao diện ở kích thước điện thoại" width="300">
+
 **Danh sách công việc**
 
 ![Danh sách công việc trên Render](images/render-tasks.png)
