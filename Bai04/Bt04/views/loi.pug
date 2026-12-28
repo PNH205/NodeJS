@@ -1,0 +1,10 @@
+extends layout
+
+block title
+  title= `Lỗi ${status}`
+
+block content
+  h1= `Lỗi ${status}`
+  p= thongBao
+  p
+    a(href="/") Quay về trang nhập điểm

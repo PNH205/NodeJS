@@ -1,0 +1,16 @@
+extends layout
+
+block title
+  title Kết quả học tập
+
+block content
+  h1 Kết quả học tập
+  dl
+    dt Họ tên
+    dd= hoTen
+    dt Điểm trung bình
+    dd= diemTB
+    dt Xếp loại
+    dd= xepLoai
+  p
+    a(href="/") Nhập điểm sinh viên khác

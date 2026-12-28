@@ -1,0 +1,33 @@
+extends layout
+
+mixin truong(ten, nhan, ghiChu)
+  .truong
+    label(for=ten)= nhan
+      if ghiChu
+        small  (#{ghiChu})
+    input(
+      id=ten
+      name=ten
+      type="text"
+      value=duLieu[ten]
+      inputmode=(ten === "hoTen" ? "text" : "decimal")
+      aria-invalid=(loi[ten] ? "true" : "false")
+      aria-describedby=(loi[ten] ? `${ten}-loi` : false)
+    )
+    if loi[ten]
+      p.loi(id=`${ten}-loi`)= loi[ten]
+
+block title
+  title Nhập điểm
+
+block content
+  h1 Nhập điểm sinh viên
+  if Object.keys(loi).length
+    p.thong-bao(role="alert") Dữ liệu chưa hợp lệ, vui lòng kiểm tra lại các ô bên dưới.
+  //- novalidate: để server kiểm tra và hiện thông báo tiếng Việt
+  form(action="/ket-qua" method="post" novalidate)
+    +truong("hoTen", "Họ tên")
+    +truong("thuongXuyen", "Điểm thường xuyên", "20%")
+    +truong("giuaKy", "Điểm giữa kỳ", "30%")
+    +truong("cuoiKy", "Điểm cuối kỳ", "50%")
+    button(type="submit") Tính điểm
