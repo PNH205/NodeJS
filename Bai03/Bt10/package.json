@@ -1,0 +1,13 @@
+{
+  "name": "bai03-bt10",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Liên kết sinh viên với khoa bằng aggregate và $lookup",
+  "main": "bai10.js",
+  "scripts": {
+    "start": "node bai10.js"
+  },
+  "dependencies": {
+    "mongodb": "^8.0.0"
+  }
+}
