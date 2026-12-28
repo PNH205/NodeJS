@@ -1,0 +1,13 @@
+{
+  "name": "bai03-bt09",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Xóa sinh viên trong MongoDB với deleteOne và deleteMany",
+  "main": "bai09.js",
+  "scripts": {
+    "start": "node bai09.js"
+  },
+  "dependencies": {
+    "mongodb": "^8.0.0"
+  }
+}
