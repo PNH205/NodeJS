@@ -1,0 +1,20 @@
+{
+  "name": "bt03",
+  "version": "1.0.0",
+  "description": "Middleware ghi nhật ký, đếm yêu cầu và kiểm soát truy cập",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^5.3.0"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "private": true
+}
