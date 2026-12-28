@@ -4,7 +4,7 @@
 - **Mã sinh viên:** CDCNTT18B12
 - **Lớp:** CDCNTT18B
 - **Liên kết GitHub:** <https://github.com/PNH205/NodeJS/tree/main/Bai04/Bt03>
-- **Ứng dụng đã triển khai:** _chưa triển khai, sẽ cập nhật đường link tại đây_
+- **Ứng dụng đã triển khai:** <https://phamngochieu-bai04-bt03.onrender.com>
 
 ## Yêu cầu
 
@@ -151,12 +151,57 @@ Bài này dùng **Render**. Phần khảo sát và so sánh các dịch vụ hos
 5. Bấm nút tạo dịch vụ và chờ trạng thái chuyển thành **Live**.
 6. Mở đường link dạng `https://<tên>.onrender.com` để kiểm tra các trang.
 
+Ngoài cách dùng giao diện web, có thể triển khai bằng [Render CLI](https://render.com/docs/cli). Bài này đã được triển khai theo cách này, với cùng cấu hình như bảng trên:
+
+```bat
+render login
+render services create --name phamngochieu-bai04-bt03 --type web_service --repo https://github.com/PNH205/NodeJS --branch main --root-directory Bai04/Bt03 --runtime node --region singapore --plan free --build-command "npm install" --start-command "npm start" --output json --confirm
+```
+
 ## Quan sát Server Logs
 
 1. Trong trang của dịch vụ trên Render, chọn mục **Logs**.
 2. Mở ứng dụng ở một tab khác và truy cập các trang.
 3. Mỗi lần truy cập, một dòng nhật ký mới do `ghiNhatKy` tạo ra sẽ xuất hiện.
 
+Cũng có thể xem bằng lệnh `render logs -r <mã dịch vụ>` của Render CLI. Ảnh dưới là Server Logs trên Render sau khi mở lần lượt 6 trang:
+
+![Server Logs trên Render](images/render-logs.png)
+
+Quan sát được:
+
+- Mỗi lượt truy cập tạo đúng một dòng nhật ký, có đủ thời gian, phương thức, đường dẫn và mã trạng thái 200, 403 hoặc 404.
+- Cột thời gian đầu tiên do Render thêm vào. Thời gian trong ngoặc vuông do `ghiNhatKy` ghi, theo giờ Việt Nam.
+- `/admin` xuất hiện hai lần: 403 khi chưa có mã và 200 khi mã đúng. Mã truy cập không hiện trong nhật ký.
+
 ## Kết quả triển khai
 
-_Chưa triển khai. Đường link, ảnh ứng dụng và ảnh Server Logs sẽ được cập nhật tại đây._
+Ứng dụng đã triển khai thành công tại: **<https://phamngochieu-bai04-bt03.onrender.com>**
+
+> Với gói miễn phí, nếu ứng dụng đang tạm dừng thì lần truy cập đầu tiên cần chờ khoảng 1 phút. Khi đó server khởi động lại nên bộ đếm ở `/stats` cũng trở về 0.
+
+**Trang chủ `/`: 200**
+
+![Trang chủ trên Render](images/render-trang-chu.png)
+
+**Tin tức `/news`: 200**
+
+![Trang tin tức trên Render](images/render-news.png)
+
+**Quản trị `/admin` khi chưa có mã: 403**
+
+![Trang quản trị trên Render khi chưa có mã](images/render-admin-403.png)
+
+**Quản trị `/admin?code=123456` khi mã đúng: 200**
+
+![Trang quản trị trên Render khi mã đúng](images/render-admin-200.png)
+
+**Đường dẫn không tồn tại `/abc`: 404**
+
+![Trang lỗi 404 trên Render](images/render-404.png)
+
+**Thống kê `/stats`: 200**
+
+![Trang thống kê trên Render](images/render-stats.png)
+
+Tổng số là 8 thay vì 6, vì khi khởi động dịch vụ, Render tự gửi 2 yêu cầu đến `/` để kiểm tra server đã sẵn sàng.
