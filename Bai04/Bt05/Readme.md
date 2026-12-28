@@ -1,0 +1,170 @@
+# Bài 04 – Bt05: Quản lý sách với Express theo mô hình MVC
+
+- **Họ và tên:** Phạm Ngọc Hiếu
+- **Mã sinh viên:** CDCNTT18B12
+- **Lớp:** CDCNTT18B
+- **Liên kết GitHub:** <https://github.com/PNH205/NodeJS/tree/main/Bai04/Bt05>
+
+## Yêu cầu
+
+1. Tổ chức mã nguồn theo mô hình MVC: Models, Views, Controllers, Routes.
+2. Tạo dữ liệu ít nhất 10 quyển sách gồm mã, tên, tác giả, thể loại, năm xuất bản và số lượng.
+3. Xây dựng các chức năng xem danh sách, xem chi tiết, thêm, sửa, xóa và tìm kiếm sách.
+4. Xây dựng giao diện bằng Template Engine kết hợp HTML/CSS (bài này dùng **Pug**).
+5. Sử dụng Middleware ghi nhật ký và xử lý lỗi.
+6. Kiểm tra tính hợp lệ của dữ liệu.
+7. Chia sẻ ứng dụng cho ít nhất 3 bạn học kiểm thử, ghi nhận phản hồi và cải tiến sản phẩm.
+
+## Cấu trúc thư mục
+
+```
+Bai04/
+└── Bt05/
+    ├── server.js                   # Khởi tạo Express, đăng ký middleware và routes
+    ├── models/
+    │   └── bookModel.js            # Dữ liệu 12 quyển sách và các hàm truy xuất
+    ├── views/
+    │   ├── layout.pug              # Khung trang dùng chung
+    │   ├── error.pug               # Trang báo lỗi
+    │   └── books/
+    │       ├── index.pug           # Danh sách và tìm kiếm
+    │       ├── show.pug            # Chi tiết sách
+    │       └── form.pug            # Biểu mẫu thêm và sửa
+    ├── controllers/
+    │   └── bookController.js       # Xử lý từng chức năng
+    ├── routes/
+    │   └── bookRoutes.js           # Nối đường dẫn với controller
+    ├── middleware/
+    │   ├── logger.js               # Ghi nhật ký
+    │   ├── validateBook.js         # Kiểm tra dữ liệu sách
+    │   └── errorHandler.js         # Xử lý lỗi
+    ├── public/
+    │   └── style.css               # Giao diện
+    ├── package.json                # Thông tin dự án và thư viện
+    ├── package-lock.json           # Phiên bản thư viện chính xác
+    ├── Readme.md                   # Mô tả bài làm
+    └── images/                     # Ảnh chụp các bước
+```
+
+---
+
+# Phần 1: Chạy trên máy cá nhân (localhost)
+
+Các lệnh dưới đây chạy trong Command Prompt, bắt đầu từ thư mục gốc `NodeJS`.
+
+## Bước 1: Khởi tạo dự án, cài Express và Pug
+
+```bat
+cd Bai04\Bt05
+npm init -y
+npm install express pug
+```
+
+![Bước 1: khởi tạo dự án, cài Express và Pug](images/buoc-1.png)
+
+Trong ảnh có thêm chữ `call` vì các lệnh chạy từ một file batch, khi gõ trực tiếp không cần.
+
+**Nếu tải mã nguồn này từ GitHub,** dự án đã có sẵn `package.json` nên chỉ cần chạy `npm install`.
+
+## Bước 2: Chạy server
+
+```bat
+node server.js
+```
+
+Mỗi yêu cầu được ghi một dòng gồm thời gian, phương thức, đường dẫn, mã trạng thái và thời gian xử lý. Ảnh dưới được chụp sau khi đã thực hiện các thao tác ở phần kết quả:
+
+![Bước 2: nhật ký của server](images/buoc-2.png)
+
+Mã 302 là chuyển hướng sau khi thêm, sửa hoặc xóa. Mã 304 nghĩa là trang không thay đổi nên trình duyệt dùng lại bản đã lưu.
+
+## Bước 3: Mở trình duyệt
+
+Truy cập <http://localhost:3000>, server chuyển đến `/books`. Nhấn `Ctrl + C` trong terminal để dừng server.
+
+## Kết quả trên localhost
+
+| Chức năng | Phương thức và đường dẫn | Mã trạng thái |
+| --- | --- | --- |
+| Xem danh sách | `GET /books` | 200 |
+| Tìm kiếm | `GET /books?q=...` | 200 |
+| Xem chi tiết | `GET /books/:id` | 200, hoặc 404 nếu không có sách |
+| Mở biểu mẫu thêm | `GET /books/new` | 200 |
+| Thêm sách | `POST /books` | 302, hoặc 400 nếu dữ liệu sai |
+| Mở biểu mẫu sửa | `GET /books/:id/edit` | 200 |
+| Sửa sách | `POST /books/:id` | 302, hoặc 400 nếu dữ liệu sai |
+| Xóa sách | `POST /books/:id/delete` | 302 |
+
+**1. Xem danh sách**
+
+![Danh sách](images/danh-sach.png)
+
+**2. Tìm kiếm theo tên, tác giả hoặc thể loại**
+
+Có thể gõ không dấu, ví dụ `nguyen nhat anh`:
+
+![Tìm kiếm](images/tim-kiem.png)
+
+**3. Xem chi tiết**
+
+![Chi tiết sách](images/chi-tiet.png)
+
+**4. Thêm sách khi dữ liệu không hợp lệ: 400**
+
+Biểu mẫu hiện lỗi ở từng ô và giữ lại dữ liệu đã nhập:
+
+![Dữ liệu không hợp lệ](images/them-loi.png)
+
+**5. Thêm sách thành công**
+
+![Thêm sách thành công](images/them.png)
+
+**6. Sửa sách**
+
+Biểu mẫu có sẵn dữ liệu hiện tại:
+
+![Biểu mẫu sửa sách](images/sua-form.png)
+
+Sau khi đổi số lượng từ 5 thành 20:
+
+![Sửa sách thành công](images/sua.png)
+
+**7. Xóa sách**
+
+Trình duyệt hỏi xác nhận trước khi xóa. Sau khi xóa, sách mã 13 không còn trong danh sách:
+
+![Xóa sách thành công](images/xoa.png)
+
+**8. Mở sách không tồn tại: 404**
+
+![Trang lỗi 404](images/loi-404.png)
+
+## Giải thích mã nguồn
+
+```
+Yêu cầu → logger → routes → [validateBook] → controller ⇄ model
+                                                  └→ view → phản hồi
+          có lỗi ở bất kỳ bước nào → errorHandler → error.pug
+```
+
+- **Model** (`bookModel.js`) là nơi duy nhất đọc và thay đổi mảng dữ liệu. Nếu sau này chuyển sang cơ sở dữ liệu, phần cần viết lại chủ yếu nằm ở đây.
+- **View** (`views/`) chỉ hiển thị dữ liệu được controller truyền vào. Pug tự mã hóa ký tự HTML khi hiển thị nên thẻ HTML do người dùng nhập không được thực thi.
+- **Controller** (`bookController.js`) nhận yêu cầu, gọi model rồi chọn view. `loadBook` tìm sách một lần cho mọi đường dẫn có `:id` và báo 404 nếu không có.
+- **Routes** (`bookRoutes.js`) nối phương thức và đường dẫn với controller. `/books/new` phải khai báo trước `/books/:id`, nếu không `new` sẽ bị hiểu là mã sách.
+- **`logger`** ghi nhật ký khi phản hồi hoàn tất. **`errorHandler`** có đủ 4 tham số `(err, req, res, next)` nên được Express dùng làm middleware xử lý lỗi, và phải đặt sau tất cả route.
+- Sau khi thêm, sửa, xóa, server chuyển hướng sang trang khác nên tải lại trang không gửi lại biểu mẫu.
+
+**Quy tắc kiểm tra dữ liệu** (`validateBook.js`)
+
+| Trường | Quy tắc |
+| --- | --- |
+| Tên sách | Bắt buộc, tối đa 150 ký tự |
+| Tác giả | Bắt buộc, tối đa 100 ký tự |
+| Thể loại | Bắt buộc, tối đa 50 ký tự |
+| Năm xuất bản | Số nguyên từ 1 đến năm hiện tại |
+| Số lượng | Số nguyên từ 0 đến 9999 |
+
+**Giới hạn cần biết**
+
+- Dữ liệu lưu trong bộ nhớ nên trở về 12 quyển ban đầu khi server khởi động lại.
+- Ứng dụng chưa có đăng nhập, ai có đường link cũng có thể thêm, sửa, xóa.

@@ -1,0 +1,188 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: "Segoe UI", Arial, sans-serif;
+  line-height: 1.5;
+  color: #1f2933;
+  background: #ffffff;
+}
+
+header {
+  padding: 14px 24px;
+  background: #7c2d12;
+}
+
+header a {
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+h1 {
+  margin: 0 0 16px;
+  font-size: 1.6rem;
+  line-height: 1.25;
+  color: #7c2d12;
+  overflow-wrap: anywhere;
+}
+
+main a {
+  color: #9a3412;
+}
+
+.dau-trang {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.hang {
+  display: flex;
+  gap: 8px;
+}
+
+.tim-kiem {
+  max-width: 480px;
+  margin-bottom: 12px;
+}
+
+.nhap {
+  max-width: 560px;
+}
+
+.truong {
+  margin-bottom: 12px;
+}
+
+label {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+input {
+  width: 100%;
+  min-width: 0;
+  padding: 7px 10px;
+  font: inherit;
+  border: 1px solid #52606d;
+  border-radius: 4px;
+}
+
+input[aria-invalid="true"] {
+  border: 2px solid #b91c1c;
+}
+
+.loi {
+  margin: 4px 0 0;
+  color: #b91c1c;
+}
+
+button,
+main a.nut {
+  display: inline-block;
+  padding: 7px 16px;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  color: #ffffff;
+  background: #7c2d12;
+  border: 1px solid #7c2d12;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+button:hover,
+main a.nut:hover {
+  background: #9a3412;
+}
+
+main a.phu,
+main a.phu:hover,
+button.xoa,
+button.xoa:hover {
+  color: #7c2d12;
+  background: #ffffff;
+}
+
+.thong-bao,
+.canh-bao {
+  margin: 0 0 16px;
+  padding: 10px 14px;
+  border-radius: 4px;
+  overflow-wrap: anywhere;
+}
+
+.thong-bao {
+  color: #14532d;
+  background: #f0fdf4;
+  border: 1px solid #86efac;
+}
+
+.canh-bao {
+  color: #7f1d1d;
+  background: #fef2f2;
+  border: 1px solid #fca5a5;
+}
+
+/* Màn hình hẹp: cuộn ngang trong bảng, không cuộn cả trang */
+.bang {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 5px 8px;
+  text-align: left;
+  border-bottom: 1px solid #d9e2ec;
+}
+
+.so {
+  text-align: right;
+  white-space: nowrap;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 10px 24px;
+}
+
+dt {
+  font-weight: 600;
+}
+
+dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+footer {
+  padding: 14px;
+  text-align: center;
+  font-size: 0.9rem;
+  color: #52606d;
+  border-top: 1px solid #d9e2ec;
+}

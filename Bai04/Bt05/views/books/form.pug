@@ -1,0 +1,34 @@
+extends ../layout
+
+mixin field(name, label, type = "text")
+  .truong
+    label(for=name)= label
+    input(
+      id=name
+      name=name
+      type="text"
+      inputmode=(type === "number" ? "numeric" : false)
+      value=values[name]
+      aria-invalid=(errors[name] ? "true" : false)
+      aria-describedby=(errors[name] ? `${name}-error` : false)
+    )
+    if errors[name]
+      p.loi(id=`${name}-error`)= errors[name]
+
+block title
+  title= book ? "Sửa sách" : "Thêm sách"
+
+block content
+  h1= book ? `Sửa sách: ${book.title}` : "Thêm sách"
+  if Object.keys(errors).length
+    p.canh-bao(role="alert") Dữ liệu chưa hợp lệ, vui lòng kiểm tra lại các ô bên dưới.
+  //- Server kiểm tra dữ liệu và hiện thông báo tiếng Việt
+  form.nhap(action=(book ? `/books/${book.id}` : "/books") method="post")
+    +field("title", "Tên sách")
+    +field("author", "Tác giả")
+    +field("category", "Thể loại")
+    +field("year", "Năm xuất bản", "number")
+    +field("quantity", "Số lượng", "number")
+    .hang
+      button(type="submit") Lưu
+      a.nut.phu(href=(book ? `/books/${book.id}` : "/books")) Hủy
