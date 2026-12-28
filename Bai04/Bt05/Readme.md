@@ -4,6 +4,7 @@
 - **Mã sinh viên:** CDCNTT18B12
 - **Lớp:** CDCNTT18B
 - **Liên kết GitHub:** <https://github.com/PNH205/NodeJS/tree/main/Bai04/Bt05>
+- **Ứng dụng đã triển khai:** <https://phamngochieu-bai04-bt05.onrender.com>
 
 ## Yêu cầu
 
@@ -168,3 +169,89 @@ Yêu cầu → logger → routes → [validateBook] → controller ⇄ model
 
 - Dữ liệu lưu trong bộ nhớ nên trở về 12 quyển ban đầu khi server khởi động lại.
 - Ứng dụng chưa có đăng nhập, ai có đường link cũng có thể thêm, sửa, xóa.
+
+---
+
+# Phần 2: Triển khai trên hosting miễn phí
+
+Bài này dùng **Render**. Phần khảo sát và so sánh các dịch vụ hosting có trong [Readme của Bt01](../Bt01/Readme.md).
+
+## Các bước triển khai trên Render
+
+1. Đẩy mã nguồn lên GitHub.
+2. Truy cập <https://dashboard.render.com> và đăng nhập bằng tài khoản GitHub.
+3. Chọn **New > Web Service**, sau đó chọn repository `PNH205/NodeJS`.
+4. Điền cấu hình:
+
+   | Mục | Giá trị |
+   | --- | --- |
+   | Name | `phamngochieu-bai04-bt05` |
+   | Language | Node |
+   | Branch | `main` |
+   | Region | Singapore |
+   | Root Directory | `Bai04/Bt05` |
+   | Build Command | `npm install` |
+   | Start Command | `npm start` |
+   | Instance Type | **Free** |
+
+5. Bấm nút tạo dịch vụ và chờ trạng thái chuyển thành **Live**.
+6. Mở đường link dạng `https://<tên>.onrender.com` để kiểm tra.
+
+Ngoài cách dùng giao diện web, có thể triển khai bằng [Render CLI](https://render.com/docs/cli). Bài này đã được triển khai theo cách này, với cùng cấu hình như bảng trên:
+
+```bat
+render login
+render services create --name phamngochieu-bai04-bt05 --type web_service --repo https://github.com/PNH205/NodeJS --branch main --root-directory Bai04/Bt05 --runtime node --region singapore --plan free --build-command "npm install" --start-command "npm start" --output json --confirm
+```
+
+Khi có commit mới trên nhánh `main`, Render tự triển khai lại.
+
+## Kết quả triển khai
+
+Ứng dụng đã triển khai thành công tại: **<https://phamngochieu-bai04-bt05.onrender.com>**
+
+> Với gói miễn phí, ứng dụng tạm dừng khi không có người truy cập. Lần truy cập tiếp theo cần chờ khoảng 1 phút, và dữ liệu trở về 12 quyển ban đầu.
+
+**Danh sách**
+
+![Danh sách trên Render](images/render-danh-sach.png)
+
+**Tìm kiếm**
+
+![Tìm kiếm trên Render](images/render-tim-kiem.png)
+
+**Thêm sách khi dữ liệu không hợp lệ: 400**
+
+![Dữ liệu không hợp lệ trên Render](images/render-them-loi.png)
+
+**Thêm sách thành công**
+
+![Thêm sách trên Render](images/render-them.png)
+
+**Sửa sách thành công**
+
+![Sửa sách trên Render](images/render-sua.png)
+
+**Xóa sách thành công**
+
+![Xóa sách trên Render](images/render-xoa.png)
+
+## Bạn học kiểm thử và cải tiến
+
+> **Trạng thái: chưa thực hiện.** Bảng phản hồi sẽ được điền sau khi có ít nhất 3 bạn học dùng thử.
+
+**Kịch bản kiểm thử gửi cho bạn học**
+
+1. Mở ứng dụng, xem danh sách và chi tiết một quyển sách.
+2. Tìm sách theo tên, tác giả hoặc thể loại.
+3. Thêm một quyển sách mới, sau đó sửa rồi xóa chính quyển sách đó.
+4. Thử nhập sai: để trống ô, nhập năm lớn hơn năm hiện tại, nhập chữ vào ô số lượng.
+5. Ghi lại lỗi gặp phải, điểm khó dùng và góp ý.
+
+**Phản hồi và cải tiến**
+
+| STT | Người kiểm thử | Ngày | Phản hồi | Cải tiến đã thực hiện |
+| --- | --- | --- | --- | --- |
+| 1 | | | | |
+| 2 | | | | |
+| 3 | | | | |
