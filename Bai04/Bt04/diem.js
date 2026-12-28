@@ -53,7 +53,14 @@ const xepLoai = (diemTB) => {
 const tinhKetQua = (sinhVien) => {
   const tong = COT_DIEM.reduce((t, { ten, trongSo }) => t + sinhVien[ten] * trongSo, 0);
   const diemTB = Math.round(tong) / 100;
-  return { hoTen: sinhVien.hoTen, diemTB: diemTB.toFixed(2), xepLoai: xepLoai(diemTB) };
+  // Điểm từng cột và phần đóng góp vào điểm trung bình
+  const chiTiet = COT_DIEM.map(({ ten, nhan, trongSo }) => ({
+    nhan,
+    trongSo,
+    diem: sinhVien[ten],
+    dongGop: Number(((sinhVien[ten] * trongSo) / 100).toFixed(3)),
+  }));
+  return { hoTen: sinhVien.hoTen, diemTB: diemTB.toFixed(2), xepLoai: xepLoai(diemTB), chiTiet };
 };
 
 module.exports = { COT_DIEM, kiemTra, xepLoai, tinhKetQua };

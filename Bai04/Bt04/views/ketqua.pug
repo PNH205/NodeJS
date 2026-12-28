@@ -12,5 +12,20 @@ block content
     dd= diemTB
     dt Xếp loại
     dd= xepLoai
+  h2 Điểm thành phần
+  table
+    thead
+      tr
+        th(scope="col") Cột điểm
+        th(scope="col") Điểm
+        th(scope="col") Trọng số
+        th(scope="col") Đóng góp
+    tbody
+      each cot in chiTiet
+        tr
+          td= cot.nhan
+          td= cot.diem
+          td= `${cot.trongSo}%`
+          td= cot.dongGop
   p
     a(href="/") Nhập điểm sinh viên khác
