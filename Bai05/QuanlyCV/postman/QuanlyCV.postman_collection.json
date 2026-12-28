@@ -1,0 +1,734 @@
+{
+  "info": {
+    "name": "QuanlyCV - API quản lý công việc",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "taskId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Chức năng",
+      "item": [
+        {
+          "name": "Thêm công việc",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Mã trạng thái là 201\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"Phản hồi là JSON\", () => pm.response.to.be.json);",
+                  "pm.test(\"Trả về công việc vừa thêm\", () => { const x = pm.response.json(); pm.expect(x.title).to.eql(\"Kiểm thử API bằng Postman\"); pm.collectionVariables.set(\"taskId\", x._id); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Kiểm thử API bằng Postman\",\n  \"description\": \"Chạy toàn bộ bộ kiểm thử\",\n  \"dueDate\": \"2027-01-15\",\n  \"priority\": \"high\",\n  \"status\": \"pending\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/tasks",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "tasks"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Lấy danh sách",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Mã trạng thái là 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Phản hồi là JSON\", () => pm.response.to.be.json);",
+                  "pm.test(\"Danh sách có công việc vừa thêm\", () => { pm.expect(pm.response.json().map((x) => x._id)).to.include(pm.collectionVariables.get(\"taskId\")); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/tasks",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "tasks"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Xem chi tiết",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Mã trạng thái là 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Phản hồi là JSON\", () => pm.response.to.be.json);",
+                  "pm.test(\"Đúng công việc\", () => { pm.expect(pm.response.json()._id).to.eql(pm.collectionVariables.get(\"taskId\")); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/tasks/{{taskId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "tasks",
+                "{{taskId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Lọc công việc ưu tiên cao",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Mã trạng thái là 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Phản hồi là JSON\", () => pm.response.to.be.json);",
+                  "pm.test(\"Mọi công việc đều có priority là high\", () => { const list = pm.response.json(); pm.expect(list).to.be.an(\"array\").that.is.not.empty; list.forEach((x) => pm.expect(x.priority).to.eql(\"high\")); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/tasks?priority=high",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "tasks"
+              ],
+              "query": [
+                {
+                  "key": "priority",
+                  "value": "high"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Cập nhật thành hoàn thành",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Mã trạng thái là 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Phản hồi là JSON\", () => pm.response.to.be.json);",
+                  "pm.test(\"Đổi trạng thái, giữ nguyên tiêu đề\", () => { const x = pm.response.json(); pm.expect(x.status).to.eql(\"completed\"); pm.expect(x.title).to.eql(\"Kiểm thử API bằng Postman\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"completed\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/tasks/{{taskId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "tasks",
+                "{{taskId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Lọc công việc đã hoàn thành",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Mã trạng thái là 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Phản hồi là JSON\", () => pm.response.to.be.json);",
+                  "pm.test(\"Mọi công việc đều có status là completed\", () => { const list = pm.response.json(); pm.expect(list).to.be.an(\"array\").that.is.not.empty; list.forEach((x) => pm.expect(x.status).to.eql(\"completed\")); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/tasks?status=completed",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "tasks"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "completed"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Xóa công việc",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Mã trạng thái là 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Phản hồi là JSON\", () => pm.response.to.be.json);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/tasks/{{taskId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "tasks",
+                "{{taskId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Xem lại công việc đã xóa",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Mã trạng thái là 404\", () => pm.response.to.have.status(404));",
+                  "pm.test(\"Phản hồi là JSON\", () => pm.response.to.be.json);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/tasks/{{taskId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "tasks",
+                "{{taskId}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Dữ liệu không hợp lệ",
+      "item": [
+        {
+          "name": "Thêm khi thiếu tiêu đề và thời hạn",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Mã trạng thái là 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Phản hồi là JSON\", () => pm.response.to.be.json);",
+                  "pm.test(\"Có thông báo lỗi ở title\", () => { pm.expect(pm.response.json().errors).to.have.property(\"title\"); });",
+                  "pm.test(\"Có thông báo lỗi ở dueDate\", () => { pm.expect(pm.response.json().errors).to.have.property(\"dueDate\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"Thiếu dữ liệu\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/tasks",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "tasks"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Thêm với mức ưu tiên và trạng thái sai",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Mã trạng thái là 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Phản hồi là JSON\", () => pm.response.to.be.json);",
+                  "pm.test(\"Có thông báo lỗi ở priority\", () => { pm.expect(pm.response.json().errors).to.have.property(\"priority\"); });",
+                  "pm.test(\"Có thông báo lỗi ở status\", () => { pm.expect(pm.response.json().errors).to.have.property(\"status\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Kiểm thử API bằng Postman\",\n  \"description\": \"Chạy toàn bộ bộ kiểm thử\",\n  \"dueDate\": \"2027-01-15\",\n  \"priority\": \"urgent\",\n  \"status\": \"done\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/tasks",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "tasks"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Thêm với ngày không có thật",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Mã trạng thái là 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Phản hồi là JSON\", () => pm.response.to.be.json);",
+                  "pm.test(\"Có thông báo lỗi ở dueDate\", () => { pm.expect(pm.response.json().errors).to.have.property(\"dueDate\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Kiểm thử API bằng Postman\",\n  \"description\": \"Chạy toàn bộ bộ kiểm thử\",\n  \"dueDate\": \"2027-02-30\",\n  \"priority\": \"high\",\n  \"status\": \"pending\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/tasks",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "tasks"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Thêm với tiêu đề không phải chuỗi",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Mã trạng thái là 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Phản hồi là JSON\", () => pm.response.to.be.json);",
+                  "pm.test(\"Có thông báo lỗi ở title\", () => { pm.expect(pm.response.json().errors).to.have.property(\"title\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": 123,\n  \"description\": \"Chạy toàn bộ bộ kiểm thử\",\n  \"dueDate\": \"2027-01-15\",\n  \"priority\": \"high\",\n  \"status\": \"pending\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/tasks",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "tasks"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Gửi JSON sai cú pháp",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Mã trạng thái là 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Phản hồi là JSON\", () => pm.response.to.be.json);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \"title\": ",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/tasks",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "tasks"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Lọc với trạng thái không tồn tại",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Mã trạng thái là 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Phản hồi là JSON\", () => pm.response.to.be.json);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/tasks?status=abc",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "tasks"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "abc"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Xem với mã sai định dạng",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Mã trạng thái là 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Phản hồi là JSON\", () => pm.response.to.be.json);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/tasks/abc",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "tasks",
+                "abc"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Không tìm thấy",
+      "item": [
+        {
+          "name": "Xem công việc không tồn tại",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Mã trạng thái là 404\", () => pm.response.to.have.status(404));",
+                  "pm.test(\"Phản hồi là JSON\", () => pm.response.to.be.json);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/tasks/000000000000000000000000",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "tasks",
+                "000000000000000000000000"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Cập nhật công việc không tồn tại",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Mã trạng thái là 404\", () => pm.response.to.have.status(404));",
+                  "pm.test(\"Phản hồi là JSON\", () => pm.response.to.be.json);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"completed\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/tasks/000000000000000000000000",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "tasks",
+                "000000000000000000000000"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Xóa công việc không tồn tại",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Mã trạng thái là 404\", () => pm.response.to.have.status(404));",
+                  "pm.test(\"Phản hồi là JSON\", () => pm.response.to.be.json);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/tasks/000000000000000000000000",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "tasks",
+                "000000000000000000000000"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Đường dẫn không tồn tại",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Mã trạng thái là 404\", () => pm.response.to.have.status(404));",
+                  "pm.test(\"Phản hồi là JSON\", () => pm.response.to.be.json);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/abc",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "abc"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
