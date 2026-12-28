@@ -1,4 +1,4 @@
-# Bài 02 – HTTP server bằng Node.js thuần
+# Bài 02 – Bt01: HTTP server bằng Node.js thuần
 
 **Họ và tên:** Phạm Ngọc Hiếu
 
@@ -11,7 +11,7 @@
 ## Cấu trúc thư mục
 
 ```
-Bai02/
+Bai02/Bt01/
 ├── server.js             # Mã nguồn server
 ├── README.md             # Mô tả bài làm
 └── images/
@@ -26,7 +26,7 @@ Cần cài sẵn Node.js. Bài này không cần chạy `npm install`.
 1. Từ thư mục gốc của repository, khởi động server:
 
    ```bash
-   cd Bai02
+   cd Bai02/Bt01
    node server.js
    ```
 

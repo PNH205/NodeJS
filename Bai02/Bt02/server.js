@@ -1,4 +1,4 @@
-// Bài 02.1 - Trang chủ hiển thị họ tên và mã sinh viên với module http
+// Bài 02 - Bt02: Trang chủ hiển thị họ tên và mã sinh viên với module http
 // Sinh viên: Phạm Ngọc Hiếu - MSSV: CDCNTT18B12
 
 const http = require("node:http");

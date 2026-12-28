@@ -1,8 +1,8 @@
-# Bài 02.1 – Trang thông tin sinh viên với module `http`
+# Bài 02 – Bt02: Trang thông tin sinh viên với module `http`
 
 - **Họ và tên:** Phạm Ngọc Hiếu
 - **Mã sinh viên:** CDCNTT18B12
-- **Liên kết GitHub:** <https://github.com/PNH205/NodeJS/tree/main/Bai02_1>
+- **Liên kết GitHub:** <https://github.com/PNH205/NodeJS/tree/main/Bai02/Bt02>
 
 ## Yêu cầu
 
@@ -13,7 +13,7 @@
 ## Cấu trúc thư mục
 
 ```
-Bai02_1/
+Bai02/Bt02/
 ├── server.js             # Mã nguồn server
 ├── README.md             # Mô tả bài làm
 └── images/
@@ -29,14 +29,14 @@ Cần cài sẵn Node.js và Git. Bài này không cần chạy `npm install`.
 
    ```bash
    git clone https://github.com/PNH205/NodeJS.git
-   cd NodeJS/Bai02_1
+   cd NodeJS/Bai02/Bt02
    node server.js
    ```
 
 2. Mở trình duyệt và truy cập <http://localhost:3000>.
 3. Nhấn `Ctrl + C` trong terminal để dừng server.
 
-Nếu gặp lỗi `EADDRINUSE`, cổng 3000 đang bị chương trình khác sử dụng (ví dụ server của Bài 02). Hãy tắt chương trình đó rồi chạy lại.
+Nếu gặp lỗi `EADDRINUSE`, cổng 3000 đang bị chương trình khác sử dụng (ví dụ server của Bt01). Hãy tắt chương trình đó rồi chạy lại.
 
 ## Kết quả
 
