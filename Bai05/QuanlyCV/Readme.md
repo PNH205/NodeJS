@@ -4,6 +4,7 @@
 - **Mã sinh viên:** CDCNTT18B12
 - **Lớp:** CDCNTT18B
 - **Liên kết GitHub:** <https://github.com/PNH205/NodeJS/tree/main/Bai05/QuanlyCV>
+- **Ứng dụng đã triển khai:** <https://phamngochieu-bai05-quanlycv.onrender.com/api/tasks>
 
 ## Yêu cầu
 
@@ -193,6 +194,79 @@ Ví dụ phản hồi khi dữ liệu không hợp lệ:
 
 # Phần 2: Triển khai trên hosting miễn phí
 
-> **Trạng thái: chưa triển khai.** Đường link sẽ được bổ sung sau khi có cơ sở dữ liệu trên MongoDB Atlas.
+Khi đưa lên hosting, server không dùng được MongoDB trên máy cá nhân, nên bài này dùng hai dịch vụ miễn phí: **MongoDB Atlas** lưu dữ liệu và **Render** chạy ứng dụng. Phần khảo sát và so sánh các dịch vụ hosting có trong [Readme của Bai04/Bt01](../../Bai04/Bt01/Readme.md).
 
-Khi đưa lên hosting, server không dùng được MongoDB trên máy cá nhân, nên cần hai dịch vụ miễn phí: **MongoDB Atlas** lưu dữ liệu và **Render** chạy ứng dụng.
+## Bước 1: Tạo cơ sở dữ liệu trên MongoDB Atlas
+
+1. Đăng ký tại <https://www.mongodb.com/cloud/atlas/register>.
+2. Tạo cluster **M0 (Free)**, khu vực Singapore để gần server Render.
+3. Trong **Database Access**, tạo tài khoản riêng cho ứng dụng. Bài này dùng tài khoản chỉ có quyền `readWrite` trên cơ sở dữ liệu `quanlycv`.
+4. Trong **Network Access**, thêm các dải IP của Render. Dải IP của từng khu vực có trong mục **Outbound** trên trang của dịch vụ Render. Bài này dùng `74.220.52.0/24` và `74.220.60.0/24` (Singapore).
+5. Chọn **Connect > Drivers** để lấy chuỗi kết nối, rồi thêm tên cơ sở dữ liệu `quanlycv` vào sau địa chỉ:
+
+   ```
+   mongodb+srv://<tài khoản>:<mật khẩu>@<địa chỉ cluster>/quanlycv
+   ```
+
+**Không ghi chuỗi kết nối thật vào mã nguồn hoặc GitHub** vì trong đó có mật khẩu. Ứng dụng đọc chuỗi này từ biến môi trường `MONGODB_URI`.
+
+## Bước 2: Triển khai trên Render
+
+1. Đẩy mã nguồn lên GitHub.
+2. Truy cập <https://dashboard.render.com> và đăng nhập bằng tài khoản GitHub.
+3. Chọn **New > Web Service**, sau đó chọn repository `PNH205/NodeJS`.
+4. Điền cấu hình:
+
+   | Mục | Giá trị |
+   | --- | --- |
+   | Name | `phamngochieu-bai05-quanlycv` |
+   | Language | Node |
+   | Branch | `main` |
+   | Region | Singapore |
+   | Root Directory | `Bai05/QuanlyCV` |
+   | Build Command | `npm install` |
+   | Start Command | `npm start` |
+   | Instance Type | **Free** |
+   | Environment Variables | `MONGODB_URI` = chuỗi kết nối ở bước 1 |
+
+5. Bấm nút tạo dịch vụ và chờ trạng thái chuyển thành **Live**.
+
+Ngoài cách dùng giao diện web, có thể dùng [Atlas CLI](https://www.mongodb.com/docs/atlas/cli/current/) và [Render CLI](https://render.com/docs/cli). Bài này đã được triển khai bằng hai công cụ đó, với cùng cấu hình như trên. Khi có commit mới trên nhánh `main`, Render tự triển khai lại.
+
+## Kết quả triển khai
+
+Ứng dụng đã triển khai thành công tại: **<https://phamngochieu-bai05-quanlycv.onrender.com>**
+
+| API | Đường link |
+| --- | --- |
+| Danh sách công việc | <https://phamngochieu-bai05-quanlycv.onrender.com/api/tasks> |
+| Công việc đã hoàn thành | <https://phamngochieu-bai05-quanlycv.onrender.com/api/tasks?status=completed> |
+| Công việc ưu tiên cao | <https://phamngochieu-bai05-quanlycv.onrender.com/api/tasks?priority=high> |
+
+> Với gói miễn phí, nếu ứng dụng đang tạm dừng thì lần truy cập đầu tiên cần chờ khoảng 1 phút. Dữ liệu nằm trên MongoDB Atlas nên không bị mất khi server khởi động lại.
+
+**Danh sách công việc**
+
+![Danh sách công việc trên Render](images/render-tasks.png)
+
+**Công việc đã hoàn thành**
+
+![Công việc đã hoàn thành trên Render](images/render-completed.png)
+
+## Kiểm thử ứng dụng đã triển khai
+
+Chạy lại bộ kiểm thử Postman, thay `baseUrl` bằng địa chỉ trên Render:
+
+```bat
+npx newman run postman/QuanlyCV.postman_collection.json --env-var baseUrl=https://phamngochieu-bai05-quanlycv.onrender.com
+```
+
+**Nhóm 1: các chức năng**
+
+![Kiểm thử các chức năng trên Render](images/render-chuc-nang.png)
+
+**Tổng kết khi chạy cả bộ**
+
+![Tổng kết kiểm thử trên Render](images/render-tong-ket.png)
+
+Kết quả giống trên localhost: 19 yêu cầu, 50 phép kiểm tra, không có lỗi. Riêng lỗi 500 chỉ được thử trên localhost.
