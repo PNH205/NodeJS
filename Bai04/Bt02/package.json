@@ -1,0 +1,21 @@
+{
+  "name": "bt02",
+  "version": "1.0.0",
+  "description": "Danh sách, tìm kiếm và lọc sản phẩm với Express",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^5.3.0",
+    "pug": "^3.0.4"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "private": true
+}

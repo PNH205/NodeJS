@@ -1,0 +1,10 @@
+extends layout
+
+block title
+  title= `Lỗi ${status}`
+
+block content
+  h1= `Lỗi ${status}`
+  p.thong-bao= thongBao
+  p
+    a(href="/products") Xem tất cả sản phẩm

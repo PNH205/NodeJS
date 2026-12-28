@@ -1,0 +1,16 @@
+extends layout
+
+block title
+  title= product.name
+
+block content
+  h1= product.name
+  dl
+    dt Mã
+    dd= product.id
+    dt Danh mục
+    dd= product.category
+    dt Giá
+    dd= dinhDangGia(product.price)
+  p
+    a(href="/products") Xem tất cả sản phẩm

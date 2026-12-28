@@ -1,0 +1,40 @@
+extends layout
+
+block title
+  title= tieuDe
+
+block content
+  h1= tieuDe
+  .cong-cu
+    form(action="/search")
+      label(for="name") Tìm theo tên
+      .hang
+        input#name(name="name" type="text" value=name required)
+        button(type="submit") Tìm
+    form(action="/filter")
+      label(for="maxPrice") Giá tối đa (đồng)
+      .hang
+        input#maxPrice(name="maxPrice" type="number" min="0" step="1" value=maxPrice required)
+        button(type="submit") Lọc
+  if products.length
+    p= `Có ${products.length} sản phẩm`
+    table
+      thead
+        tr
+          th(scope="col") Mã
+          th(scope="col") Tên sản phẩm
+          th(scope="col") Danh mục
+          th.gia(scope="col") Giá
+      tbody
+        each p in products
+          tr
+            td= p.id
+            td
+              a(href=`/products/${p.id}`)= p.name
+            td= p.category
+            td.gia= dinhDangGia(p.price)
+  else
+    p.thong-bao Không tìm thấy sản phẩm phù hợp.
+  if tieuDe !== "Danh sách sản phẩm"
+    p
+      a(href="/products") Xem tất cả sản phẩm
