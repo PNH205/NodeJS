@@ -4,7 +4,7 @@
 - **Mã sinh viên:** CDCNTT18B12
 - **Lớp:** CDCNTT18B
 - **Liên kết GitHub:** <https://github.com/PNH205/NodeJS/tree/main/Bai05/QuanlyCV>
-- **Ứng dụng đã triển khai:** <https://phamngochieu-bai05-quanlycv.onrender.com/api/tasks>
+- **Ứng dụng đã triển khai:** <https://phamngochieu-bai05-quanlycv.onrender.com>
 
 ## Yêu cầu
 
@@ -22,6 +22,8 @@ Xây dựng API quản lý công việc. Mỗi công việc gồm tiêu đề, m
 
 Yêu cầu bổ sung: lưu dữ liệu trong MongoDB; tách riêng models, controllers và routes; trao đổi bằng JSON; dùng mã trạng thái 200, 201, 400, 404, 500; kiểm thử tất cả API bằng Postman.
 
+Phần làm thêm ngoài yêu cầu: trang giao diện bảng công việc tại đường dẫn `/`, sử dụng chính các API trên.
+
 ## Cấu trúc thư mục
 
 ```
@@ -38,6 +40,10 @@ Bai05/
     │   └── taskRoutes.js           # Nối đường dẫn với controller
     ├── middleware/
     │   └── errorHandler.js         # Xử lý lỗi, trả về JSON
+    ├── public/                     # Trang giao diện (làm thêm)
+    │   ├── index.html
+    │   ├── style.css
+    │   └── app.js                  # Gọi API và hiển thị công việc
     ├── postman/
     │   └── QuanlyCV.postman_collection.json   # Bộ kiểm thử Postman
     ├── package.json                # Thông tin dự án và thư viện
@@ -184,6 +190,25 @@ curl -i http://localhost:3000/api/tasks
 
 ![Lỗi 500 khi mất kết nối MongoDB](images/loi-500.png)
 
+## Bước 7: Mở trang giao diện
+
+Khi server đang chạy, mở <http://localhost:3000>.
+
+![Trang giao diện bảng công việc](images/web-giao-dien.png)
+
+- Công việc nằm trong ba cột theo trạng thái. Màu giấy cho biết mức ưu tiên: đỏ là cao, vàng là vừa, xanh là thấp.
+- Chuyển trạng thái bằng cách kéo thả thẻ sang cột khác hoặc bấm nút trên thẻ. Trên điện thoại dùng nút.
+- Có thể thêm, sửa, xóa, tìm kiếm không cần gõ dấu và lọc theo mức ưu tiên.
+- Khuôn mặt ở góc trái cười tươi hơn khi có nhiều việc hoàn thành.
+
+**Khi nhập thiếu, trang hiển thị lỗi do API trả về dưới từng ô**
+
+![Lỗi nhập liệu trên giao diện](images/web-them-loi.png)
+
+**Khi hoàn thành một công việc**
+
+![Hiệu ứng khi hoàn thành công việc](images/web-hoan-thanh.png)
+
 ## Mã trạng thái
 
 | Mã | Khi nào |
@@ -234,6 +259,7 @@ Ví dụ phản hồi khi dữ liệu không hợp lệ:
 - **Controller** chỉ nhận 5 trường trong bảng trên, các trường khác bị bỏ qua. `loadTask` tìm công việc một lần cho mọi đường dẫn có `:id`.
 - **PUT** chỉ thay đổi các trường được gửi lên, ví dụ gửi `{"status": "completed"}` để đánh dấu hoàn thành mà không cần gửi lại tiêu đề.
 - **Middleware xử lý lỗi** đổi mọi lỗi thành JSON. Chi tiết lỗi 500 chỉ ghi ở server, không gửi cho người dùng.
+- **Trang giao diện** được phục vụ bằng `express.static`, viết bằng HTML, CSS và JavaScript thuần nên không cần cài thêm thư viện npm. Dữ liệu được đưa vào trang bằng `textContent`, vì vậy thẻ HTML trong tiêu đề hoặc mô tả không được thực thi.
 - API chưa có đăng nhập nên ai có đường link cũng có thể thêm, sửa, xóa.
 
 ---
@@ -283,8 +309,9 @@ Ngoài cách dùng giao diện web, có thể dùng [Atlas CLI](https://www.mong
 
 Ứng dụng đã triển khai thành công tại: **<https://phamngochieu-bai05-quanlycv.onrender.com>**
 
-| API | Đường link |
+| Trang | Đường link |
 | --- | --- |
+| Giao diện bảng công việc | <https://phamngochieu-bai05-quanlycv.onrender.com> |
 | Danh sách công việc | <https://phamngochieu-bai05-quanlycv.onrender.com/api/tasks> |
 | Công việc đã hoàn thành | <https://phamngochieu-bai05-quanlycv.onrender.com/api/tasks?status=completed> |
 | Công việc ưu tiên cao | <https://phamngochieu-bai05-quanlycv.onrender.com/api/tasks?priority=high> |
