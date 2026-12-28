@@ -51,7 +51,7 @@ npm install
 
 ![Bước 1: cài thư viện](images/buoc-1.png)
 
-> Trong ảnh, lệnh được ghi là `call npm install` vì chạy từ một file batch. Khi gõ trực tiếp chỉ cần `npm install`. Các ảnh được chụp với MongoDB 8.0.40 bản portable.
+> Trong ảnh, lệnh được ghi là `call npm install` vì chạy từ một file batch. Khi gõ trực tiếp chỉ cần `npm install`. Các ảnh ở bước 2 đến 4 được chụp với MongoDB 9.0.9.
 
 ### Bước 2: Kiểm tra MongoDB đang chạy
 
