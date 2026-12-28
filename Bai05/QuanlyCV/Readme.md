@@ -112,7 +112,53 @@ Bộ kiểm thử [`QuanlyCV.postman_collection.json`](postman/QuanlyCV.postman_
   npx newman run postman/QuanlyCV.postman_collection.json
   ```
 
-Các ảnh dưới đây là kết quả chạy bằng Newman.
+### Kết quả trong ứng dụng Postman
+
+Mục **Test Results** cho biết số phép kiểm tra đạt. `{{baseUrl}}` và `{{taskId}}` là biến của bộ kiểm thử: địa chỉ server và mã của công việc vừa thêm.
+
+**Thêm công việc: `POST /api/tasks` → 201**
+
+![Thêm công việc](images/app-them.png)
+
+**Lấy danh sách: `GET /api/tasks` → 200**
+
+![Lấy danh sách](images/app-danh-sach.png)
+
+**Xem chi tiết: `GET /api/tasks/:id` → 200**
+
+![Xem chi tiết](images/app-chi-tiet.png)
+
+**Lọc công việc ưu tiên cao: `GET /api/tasks?priority=high` → 200**
+
+![Lọc công việc ưu tiên cao](images/app-loc-high.png)
+
+**Cập nhật công việc: `PUT /api/tasks/:id` → 200**
+
+![Cập nhật công việc](images/app-cap-nhat.png)
+
+**Lọc công việc đã hoàn thành: `GET /api/tasks?status=completed` → 200**
+
+![Lọc công việc đã hoàn thành](images/app-loc-completed.png)
+
+**Xóa công việc: `DELETE /api/tasks/:id` → 200**
+
+![Xóa công việc](images/app-xoa.png)
+
+**Xem lại công việc đã xóa → 404**
+
+![Công việc không tồn tại](images/app-404.png)
+
+**Thêm công việc thiếu tiêu đề và thời hạn → 400**
+
+![Dữ liệu không hợp lệ](images/app-loi-400.png)
+
+**Chạy cả bộ 19 yêu cầu bằng Run: 50 phép kiểm tra, không có lỗi**
+
+![Chạy cả bộ kiểm thử](images/app-chay-ca-bo.png)
+
+### Kết quả chạy bằng Newman
+
+Các ảnh này cho thấy đầy đủ từng trường hợp của cả 3 nhóm.
 
 **Nhóm 1: các chức năng**
 
