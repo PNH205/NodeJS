@@ -35,6 +35,8 @@ Bai04/
     │   └── bookController.js       # Xử lý từng chức năng
     ├── routes/
     │   └── bookRoutes.js           # Nối đường dẫn với controller
+    ├── helpers/
+    │   └── coverColor.js           # Chọn màu bìa theo thể loại
     ├── middleware/
     │   ├── logger.js               # Ghi nhật ký
     │   ├── validateBook.js         # Kiểm tra dữ liệu sách
@@ -98,6 +100,8 @@ Truy cập <http://localhost:3000>, server chuyển đến `/books`. Nhấn `Ctr
 
 **1. Xem danh sách**
 
+Mỗi quyển sách là một bìa trên kệ, màu bìa theo thể loại. Sách có số lượng 0 hiện **Hết sách**.
+
 ![Danh sách](images/danh-sach.png)
 
 **2. Tìm kiếm theo tên, tác giả hoặc thể loại**
@@ -132,7 +136,7 @@ Sau khi đổi số lượng từ 5 thành 20:
 
 **7. Xóa sách**
 
-Trình duyệt hỏi xác nhận trước khi xóa. Sau khi xóa, sách mã 13 không còn trong danh sách:
+Trình duyệt hỏi xác nhận trước khi xóa. Sau khi xóa sách mã 13, server chuyển về danh sách và hiện thông báo:
 
 ![Xóa sách thành công](images/xoa.png)
 
@@ -153,6 +157,8 @@ Yêu cầu → logger → routes → [validateBook] → controller ⇄ model
 - **Controller** (`bookController.js`) nhận yêu cầu, gọi model rồi chọn view. `loadBook` tìm sách một lần cho mọi đường dẫn có `:id` và báo 404 nếu không có.
 - **Routes** (`bookRoutes.js`) nối phương thức và đường dẫn với controller. `/books/new` phải khai báo trước `/books/:id`, nếu không `new` sẽ bị hiểu là mã sách.
 - **`logger`** ghi nhật ký khi phản hồi hoàn tất. **`errorHandler`** có đủ 4 tham số `(err, req, res, next)` nên được Express dùng làm middleware xử lý lỗi, và phải đặt sau tất cả route.
+- **`coverColor`** chọn màu bìa theo thể loại. Thể loại mới do người dùng nhập cũng luôn có một màu cố định.
+- Hiệu ứng chuyển động viết bằng CSS và tự tắt khi người dùng bật chế độ giảm chuyển động trên máy.
 - Sau khi thêm, sửa, xóa, server chuyển hướng sang trang khác nên tải lại trang không gửi lại biểu mẫu.
 
 **Quy tắc kiểm tra dữ liệu** (`validateBook.js`)

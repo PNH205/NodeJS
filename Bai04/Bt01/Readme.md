@@ -22,6 +22,7 @@ Bai04/
     ├── server.js             # Khởi tạo Express và khai báo các route
     ├── layout.js             # Khung HTML dùng chung, có menu điều hướng
     ├── pages.js              # Nội dung từng trang
+    ├── hinh.js               # Hình vẽ SVG: góc học tập, sở thích
     ├── public/
     │   └── style.css         # Giao diện
     ├── package.json          # Thông tin dự án và thư viện
@@ -77,7 +78,7 @@ Truy cập <http://localhost:3000> và dùng menu để chuyển trang. Nhấn `
 | `/contact` | 200 | Liên hệ |
 | Đường dẫn khác, ví dụ `/abc` | 404 | Thông báo không tìm thấy trang |
 
-**Trang chủ `/`**
+**Trang chủ `/`**: mỗi đồ vật trong hình là một đường dẫn đến trang tương ứng
 
 ![Trang chủ](images/trang-chu.png)
 
@@ -107,6 +108,8 @@ Truy cập <http://localhost:3000> và dùng menu để chuyển trang. Nhấn `
 - `app.use((req, res, next) => ...)` là middleware ghi lại mỗi yêu cầu. `next()` chuyển sang bước xử lý tiếp theo.
 - `app.get("/about", ...)` khai báo một route, mỗi trang có một route riêng.
 - `layout()` ghép nội dung từng trang vào khung HTML chung, nên menu chỉ cần viết một lần.
+- Hình ở trang chủ là SVG do server gửi kèm trong HTML. Mỗi đồ vật nằm trong thẻ `<a>` nên bấm được mà không cần JavaScript.
+- Hiệu ứng chuyển động viết bằng CSS và tự tắt khi người dùng bật chế độ giảm chuyển động trên máy.
 - Middleware xử lý 404 đặt sau tất cả route: khi không có route nào khớp, yêu cầu mới đi đến đây.
 - `process.env.PORT || 3000` dùng cổng do dịch vụ hosting cấp, còn trên máy cá nhân thì dùng cổng 3000.
 

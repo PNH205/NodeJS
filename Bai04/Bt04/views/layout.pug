@@ -5,10 +5,17 @@ html(lang="vi")
     meta(name="viewport" content="width=device-width, initial-scale=1")
     block title
     link(rel="icon" href="data:,")
+    link(rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap")
     link(rel="stylesheet" href="/style.css")
   body
     header
       a(href="/") Tính điểm trung bình
     main
-      block content
+      //- Bảng phấn có khung gỗ và khay phấn
+      .bang-phan
+        block content
+      .khay(aria-hidden="true")
+        i
+        i
+        i
     footer Phạm Ngọc Hiếu - CDCNTT18B12

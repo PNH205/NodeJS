@@ -17,25 +17,19 @@ block content
       | Có #{books.length} kết quả cho "#{keyword}". 
       a(href="/books") Xem tất cả
   if books.length
-    .bang
-      table
-        thead
-          tr
-            th(scope="col") Mã
-            th(scope="col") Tên sách
-            th(scope="col") Tác giả
-            th(scope="col") Thể loại
-            th.so(scope="col") Năm
-            th.so(scope="col") Số lượng
-        tbody
-          each book in books
-            tr
-              td= book.id
-              td
-                a(href=`/books/${book.id}`)= book.title
-              td= book.author
-              td= book.category
-              td.so= book.year
-              td.so= book.quantity
+    ul.ke-sach
+      each book in books
+        li
+          a.sach(href=`/books/${book.id}`)
+            span.bia(class=`bia-${coverColor(book.category)}`)
+              strong= book.title
+              span= book.author
+          .nhan
+            span= `${book.category}, ${book.year}`
+            if book.quantity === 0
+              span.het Hết sách
+            else
+              span= `Còn ${book.quantity} quyển`
+            span.ma= `Mã ${book.id}`
   else
     p Không có sách nào để hiển thị.

@@ -82,7 +82,7 @@ Nhập họ tên `Phạm Ngọc Hiếu`, điểm thường xuyên `8`, giữa k�
 
 ![Bước 4: kết quả](images/buoc-3.png)
 
-Bảng **Điểm thành phần** được thêm ở lần cập nhật trong Phần 2.
+Bảng **Điểm thành phần** được thêm ở lần cập nhật trong Phần 2. Thanh màu dài 10 điểm, mỗi đoạn là phần đóng góp của một cột điểm.
 
 Kiểm tra lại: 8 × 20% + 7,5 × 30% + 8,5 × 50% = 1,6 + 2,25 + 4,25 = **8,10**, xếp loại **Giỏi**.
 
@@ -121,6 +121,7 @@ POST /ket-qua → ghiNhatKy → express.urlencoded → kiemTraDuLieu ─ hợp l
 - **`kiemTraDuLieu`** kiểm tra từng ô: không được để trống, điểm phải là số từ 0 đến 10. Có thể nhập `7,5` hoặc `7.5`.
 - **`tinhKetQua`** tính điểm trung bình, làm tròn 2 chữ số thập phân rồi xếp loại.
 - **`xuLyLoi`** là middleware xử lý lỗi. Express nhận biết nhờ hàm có đủ 4 tham số `(err, req, res, next)`, và hàm này phải đặt sau tất cả route.
+- Hiệu ứng chuyển động viết bằng CSS và tự tắt khi người dùng bật chế độ giảm chuyển động trên máy.
 - Pug tự mã hóa ký tự HTML khi hiển thị bằng `=`, nên họ tên có chứa thẻ HTML không được trình duyệt thực thi.
 
 Đề bài không quy định mức xếp loại nên bài này dùng thang sau:
@@ -195,6 +196,8 @@ Danh sách các lần triển khai, xem bằng lệnh `render deploys list <mã 
 **Trang kết quả trên Render sau khi cập nhật**
 
 ![Trang kết quả sau khi cập nhật](images/render-sau.png)
+
+Hai ảnh trên chụp tại thời điểm cập nhật. Sau đó giao diện được làm lại theo kiểu bảng phấn, cách tính điểm không đổi.
 
 ## Kết quả triển khai
 

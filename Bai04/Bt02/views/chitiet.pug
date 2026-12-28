@@ -4,13 +4,17 @@ block title
   title= product.name
 
 block content
-  h1= product.name
-  dl
-    dt Mã
-    dd= product.id
-    dt Danh mục
-    dd= product.category
-    dt Giá
-    dd= dinhDangGia(product.price)
-  p
-    a(href="/products") Xem tất cả sản phẩm
+  .chi-tiet
+    .khung-hinh(data-loai=product.category)
+      svg(aria-hidden="true")
+        use(href=`/hinh.svg#${product.image}`)
+    div
+      h1= product.name
+      p.gia= dinhDangGia(product.price)
+      dl
+        dt Mã
+        dd= product.id
+        dt Danh mục
+        dd= product.category
+      p
+        a(href="/products") Xem tất cả sản phẩm

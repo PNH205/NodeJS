@@ -26,6 +26,7 @@ Bai04/
     ├── pages.js              # Nội dung từng trang
     ├── public/
     │   └── style.css         # Giao diện
+    ├── hinh.js               # Hình vẽ SVG: con đường, rào chắn
     ├── package.json          # Thông tin dự án và thư viện
     ├── package-lock.json     # Phiên bản thư viện chính xác
     ├── Readme.md             # Mô tả bài làm
@@ -78,7 +79,7 @@ Truy cập <http://localhost:3000>. Để vào trang quản trị, nhập mã tr
 | `/abc` | 404 | Thông báo không tìm thấy trang |
 | `/stats` | 200 | Số lượng yêu cầu |
 
-**Trang chủ `/`**
+**Trang chủ `/`**: hình minh họa một yêu cầu đi qua từng middleware
 
 ![Trang chủ](images/trang-chu.png)
 
@@ -116,6 +117,8 @@ Yêu cầu → express.static → ghiNhatKy → demYeuCau → route (hoặc 404)
 - **`ghiNhatKy`** ghi thời gian (giờ Việt Nam), phương thức và đường dẫn. Dòng nhật ký được in khi phản hồi hoàn tất (sự kiện `finish`) nên có cả mã trạng thái.
 - **`demYeuCau`** tăng bộ đếm cho mỗi yêu cầu. Tập tin CSS được `express.static` trả về trước nên không bị đếm.
 - **`kiemTraMa`** chỉ áp dụng cho `/admin`. Mã đúng thì gọi `next()` để đi tiếp, sai thì trả về 403 và dừng lại.
+- Biểu đồ ở `/stats` do server tạo: độ dài mỗi thanh tính theo mã trạng thái có nhiều phản hồi nhất.
+- Hiệu ứng chuyển động viết bằng CSS và tự tắt khi người dùng bật chế độ giảm chuyển động trên máy.
 - `next()` chuyển yêu cầu sang bước tiếp theo. Nếu quên gọi `next()` và cũng không gửi phản hồi, trình duyệt sẽ chờ mãi.
 
 Một số giới hạn cần biết:

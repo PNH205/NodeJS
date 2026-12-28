@@ -4,21 +4,30 @@ block title
   title= book.title
 
 block content
-  h1= book.title
-  dl
-    dt Mã
-    dd= book.id
-    dt Tác giả
-    dd= book.author
-    dt Thể loại
-    dd= book.category
-    dt Năm xuất bản
-    dd= book.year
-    dt Số lượng
-    dd= book.quantity
-  .hang
-    a.nut(href=`/books/${book.id}/edit`) Sửa
-    form(action=`/books/${book.id}/delete` method="post" onsubmit="return confirm('Xóa sách này?')")
-      button.xoa(type="submit") Xóa
-  p
-    a(href="/books") Về danh sách
+  .chi-tiet
+    .bia.bia-lon(class=`bia-${coverColor(book.category)}` aria-hidden="true")
+      strong= book.title
+      span= book.author
+    div
+      h1= book.title
+      dl
+        dt Mã
+        dd= book.id
+        dt Tác giả
+        dd= book.author
+        dt Thể loại
+        dd= book.category
+        dt Năm xuất bản
+        dd= book.year
+        dt Số lượng
+        dd
+          = book.quantity
+          if book.quantity === 0
+            |  
+            span.het Hết sách
+      .hang
+        a.nut(href=`/books/${book.id}/edit`) Sửa
+        form(action=`/books/${book.id}/delete` method="post" onsubmit="return confirm('Xóa sách này?')")
+          button.xoa(type="submit") Xóa
+      p
+        a(href="/books") Về danh sách

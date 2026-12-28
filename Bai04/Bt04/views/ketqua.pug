@@ -4,15 +4,27 @@ block title
   title Kết quả học tập
 
 block content
+  -
+    const MAU_XEP_LOAI = { "Giỏi": "gioi", "Khá": "kha", "Trung bình": "trung-binh", "Yếu": "yeu" };
   h1 Kết quả học tập
-  dl
-    dt Họ tên
-    dd= hoTen
-    dt Điểm trung bình
-    dd= diemTB
-    dt Xếp loại
-    dd= xepLoai
+  .ket-qua
+    dl
+      dt Họ tên
+      dd.ten= hoTen
+      dt Điểm trung bình
+      dd.diem= diemTB
+    p.con-dau(class=MAU_XEP_LOAI[xepLoai])
+      span Xếp loại
+      strong= xepLoai
   h2 Điểm thành phần
+  //- Cả thanh dài 10 điểm, mỗi đoạn là phần đóng góp của một cột điểm
+  .thanh-diem(aria-hidden="true")
+    each cot in chiTiet
+      div(style=`width: ${cot.dongGop * 10}%` title=`${cot.nhan}: đóng góp ${cot.dongGop}`)
+  .thang(aria-hidden="true")
+    span 0
+    span 5
+    span 10
   table
     thead
       tr
@@ -23,7 +35,9 @@ block content
     tbody
       each cot in chiTiet
         tr
-          td= cot.nhan
+          td
+            i.o-mau(aria-hidden="true")
+            = cot.nhan
           td= cot.diem
           td= `${cot.trongSo}%`
           td= cot.dongGop

@@ -28,7 +28,9 @@ Bai04/
     │   ├── chitiet.pug       # Chi tiết sản phẩm
     │   └── loi.pug           # Trang báo lỗi
     ├── public/
-    │   └── style.css         # Giao diện
+    │   ├── style.css         # Giao diện
+    │   ├── hinh.svg          # Hình vẽ các loại sản phẩm
+    │   └── gia.js            # Thanh kéo chọn giá
     ├── package.json          # Thông tin dự án và thư viện
     ├── package-lock.json     # Phiên bản thư viện chính xác
     ├── Readme.md             # Mô tả bài làm
@@ -114,6 +116,9 @@ Truy cập <http://localhost:3000>, server chuyển đến `/products`. Nhấn `
 - **`chuanHoa`** bỏ dấu và chữ hoa của cả từ khóa lẫn tên sản phẩm, nên gõ `ban phim` vẫn tìm được "Bàn phím". Vì vậy các từ chỉ khác dấu được coi là giống nhau.
 - Tìm kiếm hoặc lọc không có kết quả vẫn trả về 200, vì yêu cầu hợp lệ và chỉ là danh sách rỗng. Mã 404 dùng khi mở một sản phẩm cụ thể không tồn tại.
 - Thiếu từ khóa hoặc giá không hợp lệ thì trả về 400.
+- **Hình sản phẩm** nằm chung trong `hinh.svg`. Trường `image` của sản phẩm cho biết hình cần dùng, ví dụ `/hinh.svg#ban-phim`.
+- **Thanh kéo giá** (`gia.js`) điền giá vào ô nhập rồi gửi biểu mẫu đến `/filter`. Việc lọc vẫn do server thực hiện, nên khi tắt JavaScript vẫn nhập giá và bấm **Lọc** được.
+- Hiệu ứng chuyển động viết bằng CSS và tự tắt khi người dùng bật chế độ giảm chuyển động trên máy.
 
 ---
 

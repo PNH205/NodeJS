@@ -16,25 +16,22 @@ block content
       .hang
         input#maxPrice(name="maxPrice" type="number" min="0" step="1" value=maxPrice required)
         button(type="submit") Lọc
+      //- Không có name nên không được gửi lên server
+      input#keoGia(type="range" min="0" max="30000000" step="50000" value=(maxPrice === undefined ? 30000000 : maxPrice) aria-label="Kéo để chọn giá tối đa")
   if products.length
-    p= `Có ${products.length} sản phẩm`
-    table
-      thead
-        tr
-          th(scope="col") Mã
-          th(scope="col") Tên sản phẩm
-          th(scope="col") Danh mục
-          th.gia(scope="col") Giá
-      tbody
-        each p in products
-          tr
-            td= p.id
-            td
-              a(href=`/products/${p.id}`)= p.name
-            td= p.category
-            td.gia= dinhDangGia(p.price)
+    p.so-luong= `Có ${products.length} sản phẩm`
+    ul.quay-hang
+      each p in products
+        li
+          a.san-pham(href=`/products/${p.id}` data-loai=p.category)
+            svg(aria-hidden="true")
+              use(href=`/hinh.svg#${p.image}`)
+            span.gia= dinhDangGia(p.price)
+            strong= p.name
+            span.phu= `${p.category}, mã ${p.id}`
   else
     p.thong-bao Không tìm thấy sản phẩm phù hợp.
   if tieuDe !== "Danh sách sản phẩm"
     p
       a(href="/products") Xem tất cả sản phẩm
+  script(src="/gia.js" defer)

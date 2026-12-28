@@ -22,6 +22,7 @@ const layout = ({ title, content }, trangHienTai) => `<!DOCTYPE html>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${title} | Phạm Ngọc Hiếu</title>
   <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;700;800&display=swap">
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
