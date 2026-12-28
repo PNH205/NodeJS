@@ -4,6 +4,7 @@
 - **Mã sinh viên:** CDCNTT18B12
 - **Lớp:** CDCNTT18B
 - **Liên kết GitHub:** <https://github.com/PNH205/NodeJS/tree/main/Bai04/Bt04>
+- **Ứng dụng đã triển khai:** <https://phamngochieu-bai04-bt04.onrender.com>
 
 ## Yêu cầu
 
@@ -81,6 +82,8 @@ Nhập họ tên `Phạm Ngọc Hiếu`, điểm thường xuyên `8`, giữa k�
 
 ![Bước 4: kết quả](images/buoc-3.png)
 
+Bảng **Điểm thành phần** được thêm ở lần cập nhật trong Phần 2.
+
 Kiểm tra lại: 8 × 20% + 7,5 × 30% + 8,5 × 50% = 1,6 + 2,25 + 4,25 = **8,10**, xếp loại **Giỏi**.
 
 ## Bước 5: Nhập dữ liệu sai
@@ -128,3 +131,79 @@ POST /ket-qua → ghiNhatKy → express.urlencoded → kiemTraDuLieu ─ hợp l
 | Từ 6,5 đến dưới 8,0 | Khá |
 | Từ 5,0 đến dưới 6,5 | Trung bình |
 | Dưới 5,0 | Yếu |
+
+---
+
+# Phần 2: Triển khai trên hosting miễn phí
+
+Bài này dùng **Render**. Phần khảo sát và so sánh các dịch vụ hosting có trong [Readme của Bt01](../Bt01/Readme.md).
+
+## Các bước triển khai trên Render
+
+1. Đẩy mã nguồn lên GitHub.
+2. Truy cập <https://dashboard.render.com> và đăng nhập bằng tài khoản GitHub.
+3. Chọn **New > Web Service**, sau đó chọn repository `PNH205/NodeJS`.
+4. Điền cấu hình:
+
+   | Mục | Giá trị |
+   | --- | --- |
+   | Name | `phamngochieu-bai04-bt04` |
+   | Language | Node |
+   | Branch | `main` |
+   | Region | Singapore |
+   | Root Directory | `Bai04/Bt04` |
+   | Build Command | `npm install` |
+   | Start Command | `npm start` |
+   | Instance Type | **Free** |
+
+5. Bấm nút tạo dịch vụ và chờ trạng thái chuyển thành **Live**.
+6. Mở đường link dạng `https://<tên>.onrender.com` để kiểm tra.
+
+Ngoài cách dùng giao diện web, có thể triển khai bằng [Render CLI](https://render.com/docs/cli). Bài này đã được triển khai theo cách này, với cùng cấu hình như bảng trên:
+
+```bat
+render login
+render services create --name phamngochieu-bai04-bt04 --type web_service --repo https://github.com/PNH205/NodeJS --branch main --root-directory Bai04/Bt04 --runtime node --region singapore --plan free --build-command "npm install" --start-command "npm start" --output json --confirm
+```
+
+## Cập nhật ứng dụng thông qua GitHub
+
+**Nội dung cập nhật:** thêm bảng **Điểm thành phần** vào trang kết quả, cho biết mỗi cột điểm đóng góp bao nhiêu vào điểm trung bình. Hai tập tin được sửa là `diem.js` và `views/ketqua.pug`.
+
+1. Sửa mã nguồn và chạy thử trên localhost.
+2. Đẩy thay đổi lên GitHub, chạy từ thư mục gốc `NodeJS`:
+
+   ```bat
+   git add Bai04/Bt04
+   git commit -m "Show component scores on the result page of Bai04/Bt04"
+   git push
+   ```
+
+3. Render phát hiện commit mới trên nhánh `main` và tự triển khai lại, không cần thao tác trên Render.
+
+Danh sách các lần triển khai, xem bằng lệnh `render deploys list <mã dịch vụ>` hoặc mục **Events** trên trang của dịch vụ:
+
+![Danh sách các lần triển khai trên Render](images/render-deploys.png)
+
+- Dòng dưới là lần triển khai đầu tiên, tạo thủ công (`manual`) từ commit [`35fdcb9`](https://github.com/PNH205/NodeJS/commit/35fdcb9).
+- Dòng trên là lần cập nhật, được kích hoạt bởi commit mới (`new commit`) [`4078d2d`](https://github.com/PNH205/NodeJS/commit/4078d2d) và hoàn tất sau 23 giây.
+
+**Trang kết quả trên Render trước khi cập nhật**
+
+![Trang kết quả trước khi cập nhật](images/render-truoc.png)
+
+**Trang kết quả trên Render sau khi cập nhật**
+
+![Trang kết quả sau khi cập nhật](images/render-sau.png)
+
+## Kết quả triển khai
+
+Ứng dụng đã triển khai thành công tại: **<https://phamngochieu-bai04-bt04.onrender.com>**
+
+> Với gói miễn phí, nếu ứng dụng đang tạm dừng thì lần truy cập đầu tiên cần chờ khoảng 1 phút.
+
+Các trường hợp kiểm tra trên Render cho mã trạng thái giống trên localhost: biểu mẫu 200, dữ liệu hợp lệ 200, dữ liệu sai 400, đường dẫn không tồn tại 404, dữ liệu quá lớn 413.
+
+**Nhập dữ liệu sai trên Render: 400**
+
+![Thông báo lỗi nhập liệu trên Render](images/render-loi.png)
