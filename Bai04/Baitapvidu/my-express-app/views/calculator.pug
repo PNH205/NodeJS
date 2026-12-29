@@ -1,0 +1,28 @@
+doctype html
+html(lang="vi")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1")
+    title Máy tính
+    link(rel="icon" href="data:,")
+    link(rel="stylesheet" href="/styles.css")
+  body
+    main
+      h1 Máy tính
+      form(action="/calculator/calculate" method="post")
+        label(for="num1") Số thứ nhất
+        input#num1(type="number" step="any" name="num1" value=values.num1 required)
+        fieldset
+          legend Phép tính
+          each op, key in operations
+            label
+              input(type="radio" name="operation" value=key checked=(key === (values.operation || "add")))
+              span= op.label
+        label(for="num2") Số thứ hai
+        input#num2(type="number" step="any" name="num2" value=values.num2 required)
+        button(type="submit") Tính
+      if error
+        p.loi(role="alert")= error
+      if result
+        p.ket-qua(role="status")= result
+    footer Phạm Ngọc Hiếu - CDCNTT18B12
